@@ -4,9 +4,36 @@
 
 SET FOREIGN_KEY_CHECKS = 0;
 
+-- Institutions table
+CREATE TABLE `institutions` (
+  `institution_id` INT AUTO_INCREMENT PRIMARY KEY,
+  `institution_name` VARCHAR(100) UNIQUE NOT NULL,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `is_active` TINYINT(1) DEFAULT 1,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ERP Tokens table
+CREATE TABLE `erp_tokens` (
+  `token_id` INT AUTO_INCREMENT PRIMARY KEY,
+  `integration_id` VARCHAR(100) UNIQUE NOT NULL,
+  `access_token` TEXT NOT NULL,
+  `institution_id` INT NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  `revoked` TINYINT(1) DEFAULT 0,
+  `last_used` TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`institution_id`) REFERENCES `institutions`(`institution_id`) ON DELETE CASCADE
+);
+
+
+
 -- =========================================
 -- 1. Users (Mock for AUTH_USER_MODEL)
 -- =========================================
+
+
+
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
     `user_id` INT AUTO_INCREMENT PRIMARY KEY,
